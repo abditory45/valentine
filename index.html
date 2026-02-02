@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Princiiee 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .slide {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      max-width: 520px;
+      animation: fade 0.8s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    h1 {
+      color: #ff4d88;
+    }
+
+    p {
+      font-size: 1.25em;
+      line-height: 1.7;
+    }
+
+    button {
+      margin: 12px;
+      padding: 12px 26px;
+      font-size: 1em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .next {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    .choice {
+      background-color: #ffd1e6;
+    }
+
+    #no {
+      position: absolute;
+    }
+
+    /* Fade animation */
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDES -->
+<div class="slide active">
+  <h1>Hey Princiiee 👀</h1>
+  <p>
+    Yes, <em>YOU</em>.<br><br>
+    I made this website for a reason…<br><br>
+    Keep clicking 👉
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>
+    Before you panic 😌<br><br>
+    No, this is not a scam<br>
+    And no, you’re not in trouble<br><br>
+    (yet 👀)
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>
+    Quick question though 🤔<br><br>
+    Do you know how amazing you are?
+  </p>
+  <button class="choice" onclick="nextSlide()">Obviously 😌</button>
+  <button class="choice" onclick="nextSlide()">I need proof 👀</button>
+</div>
+
+<div class="slide">
+  <p>
+    Let me help you out 💕<br><br>
+    You’re cute<br>
+    You’re funny<br>
+    You make my days brighter<br><br>
+    And yes…<br>
+    you’re stuck with me 😏
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>
+    At this point you’re probably thinking…<br><br>
+    <em>“Okay this is cute but WHY is this a website???”</em>
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>
+    Valid question.<br><br>
+    Extremely valid.<br><br>
+    But first…
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>How are you feeling right now?</p>
+  <button class="choice" onclick="nextSlide()">Curious 👀</button>
+  <button class="choice" onclick="nextSlide()">Slightly scared 😅</button>
+  <button class="choice" onclick="nextSlide()">Confused 😌</button>
+</div>
+
+<div class="slide">
+  <p>
+    Yeah… that reaction checks out 😏<br><br>
+    Because I may or may not have<br>
+    planned this a <em>little too well</em>
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>
+    Jokes aside for a second 💭<br><br>
+    You genuinely mean so much to me.<br><br>
+    I wanted to do something extra,<br>
+    something memorable,<br>
+    something very <strong>me</strong> 💕
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>
+    So here’s the thing…<br><br>
+    I’ve been wanting to ask you something<br><br>
+    And I think this is the perfect moment ✨
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <p>
+    Just a heads-up though 👀<br><br>
+    The “no” option is<br>
+    emotionally unavailable
+  </p>
+  <button class="next" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <h1>💌 Will you be my Valentine, Princiiee? 💌</h1>
+  <button class="choice" onclick="yesClicked()">YES 💖</button>
+  <button id="no" class="choice" onmouseover="moveNo()">Absolutely YES 😌</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll(".slide");
+
+  function nextSlide() {
+    slides[current].classList.remove("active");
+    current++;
+    slides[current].classList.add("active");
+  }
+
+  function yesClicked() {
+    document.body.innerHTML =
+      "<h1 style='color:#ff4d88;text-align:center;animation:fade 1s;'>YAYYYYY 💘<br><br>You’re officially my Valentine ❤️<br><br>I love you junuu 💕</h1>";
+  }
+
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    const noBtn = document.getElementById('no');
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  // Floating hearts generator
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+  }, 500);
+</script>
+
+</body>
+</html>
